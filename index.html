@@ -4,94 +4,258 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Falcon Games</title>
+<meta name="description" content="Falcon Games — small, cozy mobile games. Maker of Bee Bloom Puzzle.">
+<meta name="theme-color" content="#FFBC6B" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1009" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/falcon.png">
+<meta property="og:title" content="Falcon Games">
+<meta property="og:description" content="Small, cozy mobile games.">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  /* Palet gorsellerden ornekle cikarildi:
+     #42281B koyu kahve (%26) · #573522 orta · #E28F41 amber
+     #FEEFD1 krem · #FEFAE7 acik krem · gokyuzu #FFBC6B -> #FDEDCC */
   :root {
-    --bg: #fffaf2;
-    --card: #ffffff;
-    --ink: #2e2418;
-    --muted: #6b5b47;
-    --accent: #c8871a;
-    --line: #ecdfc9;
+    --brown-900: #2A190F;
+    --brown-800: #42281B;
+    --brown-600: #573522;
+    --brown-400: #92532B;
+    --amber:     #E28F41;
+    --amber-hi:  #FFBC6B;
+    --cream:     #FEEFD1;
+    --cream-hi:  #FFFAF0;
+
+    --bg:        #FFF6E7;
+    --surface:   #FFFFFF;
+    --ink:       var(--brown-800);
+    --muted:     #7A5B3E;
+    --line:      #F0DCBC;
+    --accent:    #B96C12;
+    --shadow-sm: 0 1px 2px rgba(66,40,27,.06), 0 4px 14px rgba(66,40,27,.06);
+    --shadow-lg: 0 2px 6px rgba(66,40,27,.08), 0 18px 44px rgba(66,40,27,.13);
+    --radius:    24px;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #1a1611;
-      --card: #241f18;
-      --ink: #f2e9dc;
-      --muted: #b0a08a;
-      --accent: #e0a63c;
-      --line: #3a3126;
+      --bg:        #1B1009;
+      --surface:   #26180E;
+      --ink:       #FBEEDA;
+      --muted:     #C0A184;
+      --line:      #3D2717;
+      --accent:    #F0A64E;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+      --shadow-lg: 0 2px 6px rgba(0,0,0,.45), 0 18px 44px rgba(0,0,0,.45);
     }
   }
+
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 32px 16px;
     background: var(--bg);
     color: var(--ink);
-    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font: 16px/1.7 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
-  main {
-    max-width: 560px;
-    width: 100%;
-    background: var(--card);
+  .wrap { max-width: 940px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    min-height: min(58vw, 520px);
+    display: flex;
+    align-items: center;
+    background-image: url("img/hero.jpg");
+    background-size: cover;
+    background-position: 60% center;
+    overflow: hidden;
+  }
+  /* Sol yari sakin: gorsel bilerek oyle uretildi, yazi oraya oturuyor. */
+  .hero::after {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(100deg, rgba(42,25,15,.60) 0%, rgba(42,25,15,.34) 34%, rgba(42,25,15,0) 62%),
+      linear-gradient(to bottom, rgba(42,25,15,0) 62%, var(--bg) 100%);
+  }
+  .hero .wrap { position: relative; z-index: 1; width: 100%; }
+  .brand { display: flex; align-items: center; gap: 20px; }
+  .brand img {
+    width: 92px; height: 92px; flex: none;
+    border-radius: 24px;
+    box-shadow: 0 8px 30px rgba(42,25,15,.42);
+  }
+  .brand h1 {
+    font-family: Fredoka, system-ui, sans-serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 6vw, 3.1rem);
+    line-height: 1.05;
+    letter-spacing: -.01em;
+    margin: 0 0 6px;
+    color: #FFF8EC;
+    text-shadow: 0 2px 20px rgba(42,25,15,.5);
+  }
+  .brand p {
+    margin: 0;
+    font-size: clamp(1rem, 2.4vw, 1.2rem);
+    color: rgba(255,244,226,.94);
+    text-shadow: 0 1px 12px rgba(42,25,15,.55);
+  }
+
+  /* ---------- game ---------- */
+  main { padding: 0 0 64px; }
+  .card {
+    background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 40px 32px;
-    text-align: center;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    padding: 36px;
+    margin-top: -48px;
+    position: relative;
+    z-index: 2;
   }
-  .mark { font-size: 3rem; line-height: 1; margin-bottom: 12px; }
-  h1 { font-size: 1.5rem; margin: 0 0 4px; }
-  .tag { color: var(--muted); margin: 0 0 32px; }
-  .game {
-    border-top: 1px solid var(--line);
-    padding-top: 28px;
-    margin-top: 4px;
+  .game-head { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
+  .game-head img {
+    width: 84px; height: 84px; flex: none;
+    border-radius: 20px;
+    box-shadow: var(--shadow-sm);
   }
-  h2 { font-size: 1.15rem; margin: 0 0 6px; color: var(--accent); }
-  .desc { color: var(--muted); margin: 0 0 20px; font-size: 0.95rem; }
-  .links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-  a.btn {
-    display: inline-block;
-    padding: 9px 18px;
-    border: 1px solid var(--line);
+  h2 {
+    font-family: Fredoka, system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 1.6rem;
+    margin: 0 0 8px;
+    letter-spacing: -.01em;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip {
+    font-size: .78rem;
+    font-weight: 500;
+    padding: 4px 12px;
     border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
     color: var(--accent);
-    text-decoration: none;
-    font-size: 0.92rem;
+    white-space: nowrap;
   }
-  a.btn:hover { border-color: var(--accent); }
-  footer { margin-top: 32px; color: var(--muted); font-size: 0.85rem; }
-  footer a { color: var(--muted); }
+  .desc { margin: 0 0 26px; color: var(--muted); font-size: 1.02rem; }
+  .desc strong { color: var(--ink); font-weight: 600; }
+
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 30px; }
+  .shots img {
+    width: 100%; height: auto; display: block;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .shots img:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+
+  .links { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: .95rem; font-weight: 600;
+    border: 1px solid transparent;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .btn-primary {
+    background: linear-gradient(140deg, var(--amber-hi), var(--amber));
+    color: #3A210F;
+    box-shadow: 0 6px 20px rgba(226,143,65,.34);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(226,143,65,.42); }
+  .btn-ghost { border-color: var(--line); color: var(--accent); }
+  .btn-ghost:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: .88rem;
+    padding: 0 20px 48px;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  .sep { opacity: .45; margin: 0 10px; }
+
+  /* ---------- giris hareketi ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .rise { animation: rise .7s cubic-bezier(.2,.7,.3,1) both; }
+    .rise-2 { animation-delay: .09s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  }
+
+  @media (max-width: 720px) {
+    .hero { background-image: url("img/hero-sm.jpg"); background-position: 68% center; min-height: 380px; }
+    .card { padding: 26px 20px; margin-top: -36px; }
+    .brand { gap: 14px; }
+    .brand img { width: 68px; height: 68px; border-radius: 18px; }
+    .game-head { gap: 14px; }
+    .game-head img { width: 68px; height: 68px; }
+    .shots { gap: 9px; }
+    .links { flex-direction: column; }
+    .btn { justify-content: center; }
+  }
 </style>
 </head>
 <body>
-<main>
 
-  <div class="mark">🐝</div>
-  <h1>Falcon Games</h1>
-  <p class="tag">Small, cozy mobile games.</p>
-
-  <div class="game">
-    <h2>Bee Bloom Puzzle</h2>
-    <p class="desc">
-      A hexagonal block puzzle set in a flower meadow. Place blooms, clear lines
-      in three directions, and collect pollen.
-    </p>
-    <div class="links">
-      <a class="btn" href="privacy.html">Privacy Policy</a>
-      <a class="btn" href="mailto:beebloompuzzle@gmail.com">Contact</a>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand rise">
+      <img src="img/falcon.png" alt="" width="256" height="256">
+      <div>
+        <h1>Falcon Games</h1>
+        <p>Small, cozy mobile games.</p>
+      </div>
     </div>
   </div>
+</header>
 
-  <footer>
-    <a href="mailto:beebloompuzzle@gmail.com">beebloompuzzle@gmail.com</a>
-  </footer>
+<main class="wrap">
+  <section class="card rise rise-2">
+    <div class="game-head">
+      <img src="img/beebloom-icon.png" alt="Bee Bloom Puzzle icon" width="192" height="192">
+      <div>
+        <h2>Bee Bloom Puzzle</h2>
+        <div class="chips">
+          <span class="chip">Hexagonal block puzzle</span>
+          <span class="chip">No timers</span>
+          <span class="chip">Works offline</span>
+          <span class="chip">Android</span>
+        </div>
+      </div>
+    </div>
 
+    <p class="desc">
+      Drop flower blocks onto a honeycomb board, fill a line, and let the bees collect it.
+      The board is hexagonal, so <strong>every cell belongs to three lines at once</strong> —
+      more ways to clear, more ways to set up a big chain. Earn power-ups by playing;
+      they are never for sale.
+    </p>
+
+    <div class="shots">
+      <img src="img/shot1.jpg" alt="A honeycomb board filled with flower blocks" loading="lazy" width="420" height="747">
+      <img src="img/shot2.jpg" alt="A line clearing with a score multiplier" loading="lazy" width="420" height="747">
+      <img src="img/shot3.jpg" alt="The main menu" loading="lazy" width="420" height="747">
+    </div>
+
+    <div class="links">
+      <a class="btn btn-primary" href="mailto:beebloompuzzle@gmail.com">Get in touch</a>
+      <a class="btn btn-ghost" href="privacy.html">Privacy Policy</a>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <a href="mailto:beebloompuzzle@gmail.com">beebloompuzzle@gmail.com</a>
+  <span class="sep">·</span>
+  <span>© Falcon Games</span>
+</footer>
+
 </body>
 </html>
